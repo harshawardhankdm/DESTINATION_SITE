@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ladakh: climb to dawn</title>
+  <meta name="description" content="A scroll-driven first-week guide to Ladakh, climbing from Leh at about 3,500 m to Khardung La at about 5,359 m.">
+  <meta name="theme-color" content="#0B1A1F">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Hanken+Grotesk:wght@400;500;600&family=Syne:wght@400..800&display=swap" rel="stylesheet">
+  <script>
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('js-anim');
+    }
+  </script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#highlights">Skip to highlights</a>
+
+  <!-- Scene 0: Loader (growing terracotta circle + 0 to 3,500 m counter, horizontal split reveal) -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader-panel loader-panel--top"></div>
+    <div class="loader-panel loader-panel--bottom"></div>
+    <div class="loader-circle-wrap">
+      <div class="loader-circle"></div>
+    </div>
+    <div class="loader-seam"></div>
+    <div class="loader-readout">
+      <span class="loader-number" data-loader-count>0</span>
+      <span class="loader-unit">m</span>
+    </div>
+  </div>
+
+  <!-- Scene 2: Fixed altitude ruler (vertical tick ruler on desktop, compact pill on mobile) -->
+  <aside class="altitude-ruler" aria-label="Scroll altitude ruler">
+    <div class="ruler-window" aria-hidden="true">
+      <div class="ruler-ticks" data-ruler-ticks></div>
+      <div class="ruler-marker"></div>
+    </div>
+    <div class="ruler-readout">
+      <span class="ruler-number"><span data-alt-value>3,500</span><span class="ruler-unit"> m</span></span>
+      <span class="ruler-place" data-alt-place>Leh</span>
+    </div>
+  </aside>
+
+  <main id="main">
+    <!-- Scene 1: Hero (pinned ~250vh, scrubbed night-to-dawn climb) -->
+    <section id="hero" class="hero" aria-labelledby="hero-title">
+      <div class="hero-stage">
+        <!-- Sky base and scrubbed dawn wash -->
+        <div class="hero-sky hero-sky--night" aria-hidden="true"></div>
+        <div class="hero-sky hero-sky--dawn" aria-hidden="true"></div>
+
+        <!-- Realistic starfield canvas (js/stars.js) -->
+        <canvas class="hero-stars" id="star-canvas" aria-hidden="true"></canvas>
+
+        <!-- Layer 1: farthest ridge (glacier mist tint) -->
+        <svg class="mountain mountain--1" viewBox="0 0 1440 480" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+          <path d="M0 326 L108 262 L222 294 L356 206 L474 258 L610 176 L732 238 L874 154 L1008 234 L1138 188 L1272 258 L1388 212 L1440 242 L1440 480 L0 480 Z"/>
+        </svg>
+
+        <!-- Terracotta sun rising behind the ridge -->
+        <div class="hero-sun-wrap" aria-hidden="true">
+          <div class="hero-sun"></div>
+        </div>
+
+        <!-- Layer 2: far-mid silhouette -->
+        <svg class="mountain mountain--2" viewBox="0 0 1440 480" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+          <path d="M0 348 L146 250 L288 310 L432 226 L562 288 L702 204 L828 274 L982 212 L1112 284 L1246 230 L1372 292 L1440 264 L1440 480 L0 480 Z"/>
+        </svg>
+
+        <!-- Prayer flags: delicate string hung ABOVE the headline between the two highest peaks -->
+        <svg class="prayer-flags" viewBox="0 0 1440 480" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+          <path class="flag-cord" d="M356 206 Q720 228 1138 188"/>
+          <g class="flag-group" data-flag-group>
+            <g class="flag" data-flag style="--flag-delay: 0s;" transform="translate(382 207) rotate(3)">
+              <rect x="-4" y="0" width="8" height="11" rx="0.5" fill="#2F7FA3"/>
+            </g>
+            <g class="flag" data-flag style="--flag-delay: -0.3s;" transform="translate(408 208) rotate(2.7)">
+              <rect x="-4" y="0" width="8" height="11" rx="0.5" fill="#F2EFE6"/>
+            </g>
+            <g class="flag" data-flag style="--flag-delay: -0.6s;" transform="translate(434 210) rotate(2.4)">
+              <rect x="-4" y="0" width="8" height="11" rx="0.5" fill="#C8452F"/>
+            </g>
+            <g class="flag" data-flag style="--flag-delay: -0.9s;" transform="translate(460 211) rotate(2.1)">
+              <rect x="-4" y="0" width="8" height="11" rx="0.5" fill="#5E8C5A"/>
+            </g>
+            <g class="flag" data-flag style="--flag-delay: -1.2s;" transform="translate(486 212) rotate(1.8)">
+              <rect x="-4" y="0" width="8" height="11" rx="0.5" fill="#E0B44A"/>
+            </g>
+            <g class="flag" data-flag style="--flag-delay: -1.5s;" transform="translate(512 213) rotate(1.5)">
+              <rect x="-4" y="0" width="8" height="11" rx="0.5" fill="#2F7FA3"/>
+            </g>
+            <g class="flag" data-flag style="--flag-delay: -1.8s;" transform="translate(538 213) rotate(1.2)">
+              <rect x="-4" y="0" width="8" height="11" rx="0.5" fill="#F2EFE6"/>
+            </g>
+            <g class="flag" data-flag style="--flag-delay: -2.1s;" transform="translate(564 214) rotate(0.9)">
+              <rect x="-4" y="0" width="8" height="11" rx="0.5" fill="#C8452F"/>
+            </g>
+            <g class="flag" data-flag style="--flag-delay: -2.4s;" transform="translate(590 214) rotate(0.5)">
+              <rect x="-4" y="0" width="8" height="11" rx="0.5" fill="#5E8C5A"/>
+            </g>
+            <g class="flag" data-flag style="--flag-delay: -2.7s;" transform="translate(616 214) rotate(0.2)">
+              <rect x="-4" y="0" width="8" height="11" rx="0.5" fill="#E0B44A"/>
+            </g>
+            <g class="flag" data-flag style="--flag-delay: -3.0s;" transform="translate(642 214) rotate(-0.1)">
+              <rect x="-4" y="0" width="8" height="11" rx="0.5" fill="#2F7FA3"/>
+            </g>
+            <g class="flag" data-flag style="--flag-delay: -3.3s;" transform="translate(668 214) rotate(-0.4)">
+              <rect x="-4" y="0" width="8" height="11" rx="0.5" fill="#F2EFE6"/>
+            </g>
+            <g class="flag" data-flag style="--flag-delay: -3.6s;" transform="translate(694 214) rotate(-0.7)">
+              <rect x="-4" y="0" width="8" height="11" rx="0.5" fill="#C8452F"/>
+            </g>
+            <g class="flag" data-flag style="--flag-delay: -3.9s;" transform="translate(720 213) rotate(-1.0)">
+              <rect x="-4" y="0" width="8" height="11" rx="0.5" fill="#5E8C5A"/>
+            </g>
+            <g class="flag" data-flag style="--flag-delay: -4.2s;" transform="translate(746 212) rotate(-1.3)">
+              <rect x="-4" y="0" width="8" height="11" rx="0.5" fill="#E0B44A"/>
+            </g>
+            <g class="flag" data-flag style="--flag-delay: -4.5s;" transform="translate(772 212) rotate(-1.6)">
+              <rect x="-4" y="0" width="8" height="11" rx="0.5" fill="#2F7FA3"/>
+            </g>
+            <g class="flag" data-flag style="--flag-delay: -4.8s;" transform="translate(798 211) rotate(-1.9)">
+              <rect x="-4" y="0" width="8" height="11" rx="0.5" fill="#F2EFE6"/>
+            </g>
+            <g class="flag" data-flag style="--flag-delay: -5.1s;" transform="translate(824 210) rotate(-2.2)">
+              <rect x="-4" y="0" width="8" height="11" rx="0.5" fill="#C8452F"/>
+            </g>
+            <g class="flag" data-flag style="--flag-delay: -5.4s;" transform="translate(850 209) rotate(-2.5)">
+              <rect x="-4" y="0" width="8" height="11" rx="0.5" fill="#5E8C5A"/>
+            </g>
+            <g class="flag" data-flag style="--flag-delay: -5.7s;" transform="translate(876 207) rotate(-2.8)">
+              <rect x="-4" y="0" width="8" height="11" rx="0.5" fill="#E0B44A"/>
+            </g>
+            <g class="flag" data-flag style="--flag-delay: -6.0s;" transform="translate(902 206) rotate(-3.1)">
+              <rect x="-4" y="0" width="8" height="11" rx="0.5" fill="#2F7FA3"/>
+            </g>
+            <g class="flag" data-flag style="--flag-delay: -6.3s;" transform="translate(928 204) rotate(-3.4)">
+              <rect x="-4" y="0" width="8" height="11" rx="0.5" fill="#F2EFE6"/>
+            </g>
+            <g class="flag" data-flag style="--flag-delay: -6.6s;" transform="translate(954 202) rotate(-3.7)">
+              <rect x="-4" y="0" width="8" height="11" rx="0.5" fill="#C8452F"/>
+            </g>
+            <g class="flag" data-flag style="--flag-delay: -6.9s;" transform="translate(980 200) rotate(-4.0)">
+              <rect x="-4" y="0" width="8" height="11" rx="0.5" fill="#5E8C5A"/>
+            </g>
+            <g class="flag" data-flag style="--flag-delay: -7.2s;" transform="translate(1006 198) rotate(-4.3)">
+              <rect x="-4" y="0" width="8" height="11" rx="0.5" fill="#E0B44A"/>
+            </g>
+            <g class="flag" data-flag style="--flag-delay: -7.5s;" transform="translate(1032 196) rotate(-4.6)">
+              <rect x="-4" y="0" width="8" height="11" rx="0.5" fill="#2F7FA3"/>
+            </g>
+            <g class="flag" data-flag style="--flag-delay: -7.8s;" transform="translate(1058 194) rotate(-4.9)">
+              <rect x="-4" y="0" width="8" height="11" rx="0.5" fill="#F2EFE6"/>
+            </g>
+            <g class="flag" data-flag style="--flag-delay: -8.1s;" transform="translate(1084 192) rotate(-5.2)">
+              <rect x="-4" y="0" width="8" height="11" rx="0.5" fill="#C8452F"/>
+            </g>
+            <g class="flag" data-flag style="--flag-delay: -8.4s;" transform="translate(1110 190) rotate(-5.5)">
+              <rect x="-4" y="0" width="8" height="11" rx="0.5" fill="#5E8C5A"/>
+            </g>
+          </g>
+        </svg>
+
+        <!-- Layer 3: mid ridge -->
+        <svg class="mountain mountain--3" viewBox="0 0 1440 480" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+          <path class="m-fill" d="M0 374 L98 318 L224 352 L372 256 L516 336 L652 248 L792 326 L934 252 L1068 322 L1212 242 L1342 328 L1440 288 L1440 480 L0 480 Z"/>
+          <path class="m-ridge" d="M372 256 L422 296 M652 248 L712 294 M934 252 L988 298 M1212 242 L1264 290"/>
+        </svg>
+
+        <!-- Display wordmark behind foreground mountain layers -->
+        <div class="hero-title-layer">
+          <h1 id="hero-title" class="hero-wordmark" aria-label="ladakh">
+            <span class="char-mask" aria-hidden="true"><span class="char">l</span></span>
+            <span class="char-mask" aria-hidden="true"><span class="char">a</span></span>
+            <span class="char-mask" aria-hidden="true"><span class="char">d</span></span>
+            <span class="char-mask" aria-hidden="true"><span class="char">a</span></span>
+            <span class="char-mask" aria-hidden="true"><span class="char">k</span></span>
+            <span class="char-mask" aria-hidden="true"><span class="char">h</span></span>
+          </h1>
+        </div>
+
+        <!-- Layer 4: near ridge overlapping lower letters -->
+        <svg class="mountain mountain--4" viewBox="0 0 1440 480" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+          <path d="M0 408 L158 312 L316 382 L472 292 L624 374 L774 304 L912 378 L1084 286 L1248 372 L1378 324 L1440 356 L1440 480 L0 480 Z"/>
+        </svg>
+
+        <!-- Layer 5: valley foreground handing off into route scene -->
+        <svg class="mountain mountain--5" viewBox="0 0 1440 480" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+          <path d="M0 420 L210 348 L392 414 L584 366 L760 418 L948 358 L1132 412 L1318 352 L1440 398 L1440 480 L0 480 Z"/>
+        </svg>
+
+        <!-- Foreground copy and magnetic button -->
+        <div class="hero-content">
+          <p class="hero-subline">Your first week at the roof of India, planned slowly.</p>
+          <a class="cta-btn" href="#highlights" data-magnetic>See the highlights</a>
+        </div>
+
+        <!-- Scroll cue disappearing after first 5% of scroll -->
+        <div class="scroll-cue" aria-hidden="true">
+          <span>scroll</span>
+          <span class="scroll-cue-line"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scene 3: Route scene (pinned ~150vh, schematic SVG path + contour lines) -->
+    <section id="route" class="route-scene" aria-labelledby="route-heading">
+      <!-- Subtle topographic contour lines drawn in on scroll -->
+      <svg class="route-contours" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+        <path class="contour-line" d="M-80 210 C180 120, 390 290, 680 190 C960 95, 1180 250, 1520 140"/>
+        <path class="contour-line" d="M-80 320 C220 220, 440 390, 740 280 C1020 175, 1210 360, 1520 250"/>
+        <path class="contour-line" d="M-80 460 C210 370, 480 510, 770 390 C1060 270, 1250 480, 1520 390"/>
+        <path class="contour-line" d="M-80 590 C260 490, 500 660, 810 530 C1100 410, 1270 610, 1520 520"/>
+        <path class="contour-line" d="M-80 730 C240 640, 520 790, 860 660 C1140 555, 1290 730, 1520 670"/>
+        <path class="contour-line" d="M160 960 C340 760, 660 820, 920 640 C1130 495, 1300 430, 1510 470"/>
+        <path class="contour-line" d="M-40 120 C240 40, 520 150, 810 70 C1090 -10, 1290 120, 1510 60"/>
+      </svg>
+
+      <div class="route-inner">
+        <div class="route-header">
+          <h2 id="route-heading" class="route-title">the climb</h2>
+          <p class="route-note">Schematic route, not to scale</p>
+        </div>
+
+        <!-- Screen-reader plain text route list -->
+        <ol class="sr-only">
+          <li>Leh, about 3,500 m: rest here for two days.</li>
+          <li>Thiksey, about 3,600 m: morning prayers above the Indus.</li>
+          <li>Khardung La, about 5,359 m: the high pass north of Leh.</li>
+          <li>Nubra, about 3,100 m: desert dunes beside snow peaks.</li>
+          <li>Pangong, about 4,350 m: blue shore for your final night.</li>
+        </ol>
+
+        <div class="route-map-wrap" aria-hidden="true">
+          <svg class="route-svg" viewBox="0 0 1120 420" preserveAspectRatio="xMidYMid meet" focusable="false">
+            <path class="route-path-bg" d="M88 328 C196 312, 232 252, 316 250 C428 248, 492 92, 586 90 C686 88, 728 340, 822 338 C912 336, 946 196, 1036 176"/>
+            <path class="route-path-draw" data-route-path d="M88 328 C196 312, 232 252, 316 250 C428 248, 492 92, 586 90 C686 88, 728 340, 822 338 C912 336, 946 196, 1036 176"/>
+
+            <!-- Travelling terracotta sun dot -->
+            <circle class="route-dot" data-route-dot cx="88" cy="328" r="10"/>
+
+            <!-- Stop markers -->
+            <g class="route-stop-node" data-route-stop="0" transform="translate(88 328)">
+              <circle r="6" class="stop-ring"/>
+            </g>
+            <g class="route-stop-node" data-route-stop="1" transform="translate(316 250)">
+              <circle r="6" class="stop-ring"/>
+            </g>
+            <g class="route-stop-node" data-route-stop="2" transform="translate(586 90)">
+              <circle r="6" class="stop-ring"/>
+            </g>
+            <g class="route-stop-node" data-route-stop="3" transform="translate(822 338)">
+              <circle r="6" class="stop-ring"/>
+            </g>
+            <g class="route-stop-node" data-route-stop="4" transform="translate(1036 176)">
+              <circle r="6" class="stop-ring"/>
+            </g>
+          </svg>
+
+          <!-- Clean HTML stop labels for crisp typography and mobile stacking -->
+          <div class="route-stops">
+            <div class="route-stop-item is-active" data-stop-card="0">
+              <span class="stop-name">leh</span>
+              <span class="stop-alt">about 3,500 m</span>
+              <p class="stop-desc">Rest here for two days before climbing higher.</p>
+            </div>
+            <div class="route-stop-item" data-stop-card="1">
+              <span class="stop-name">thiksey</span>
+              <span class="stop-alt">about 3,600 m</span>
+              <p class="stop-desc">Hillside monastery about 19 km from Leh.</p>
+            </div>
+            <div class="route-stop-item" data-stop-card="2">
+              <span class="stop-name">khardung la</span>
+              <span class="stop-alt">about 5,359 m</span>
+              <p class="stop-desc">The high pass north on the way to Nubra.</p>
+            </div>
+            <div class="route-stop-item" data-stop-card="3">
+              <span class="stop-name">nubra</span>
+              <span class="stop-alt">about 3,100 m</span>
+              <p class="stop-desc">Quiet villages and cold dunes at Hunder.</p>
+            </div>
+            <div class="route-stop-item" data-stop-card="4">
+              <span class="stop-name">pangong</span>
+              <span class="stop-alt">about 4,350 m</span>
+              <p class="stop-desc">High blue lake worth a night by the shore.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scene 4: Highlights (pinned horizontal slider desktop, vertical stack mobile) -->
+    <section id="highlights" class="highlights" tabindex="-1" aria-labelledby="highlights-heading">
+      <h2 id="highlights-heading" class="sr-only">Three places for your first week in Ladakh</h2>
+
+      <div class="highlights-track">
+        <!-- Panel 1: Pangong Tso -->
+        <article class="panel" data-panel="0" data-place="Pangong" aria-labelledby="panel-pangong-title">
+          <div class="panel-media">
+            <div class="panel-photo-drift">
+              <img
+                src="assets/img/pangong-tso.webp"
+                alt="Blue waters of Pangong Tso beneath sunlit ochre mountain slopes and drifting storm clouds"
+                width="1800"
+                height="1200"
+                decoding="async"
+              >
+            </div>
+            <div class="panel-warm-overlay" aria-hidden="true"></div>
+            <div class="panel-vignette" aria-hidden="true"></div>
+          </div>
+          <div class="panel-haze" aria-hidden="true"></div>
+          <p class="panel-outline" aria-hidden="true">pangong</p>
+          <p class="panel-field-note">Pangong Tso, about 4,350 m, early morning</p>
+
+          <div class="panel-content">
+            <div class="panel-chips">
+              <span class="chip">about 160 km from Leh</span>
+              <span class="chip">about 4,350 m</span>
+            </div>
+            <h3 id="panel-pangong-title" class="panel-title">
+              <span class="line-mask"><span class="line-inner">pangong tso</span></span>
+            </h3>
+            <p class="panel-copy">
+              <span class="line-mask"><span class="line-inner">A long, high lake that moves from turquoise to deep blue through the day. Stay a night on the shore and catch the first light.</span></span>
+            </p>
+            <div class="panel-action">
+              <a class="panel-link" href="https://en.wikipedia.org/wiki/Pangong_Tso" target="_blank" rel="noopener noreferrer">
+                About Pangong Tso<span class="sr-only"> (opens Wikipedia in a new tab)</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Panel 2: Nubra Valley -->
+        <article class="panel" data-panel="1" data-place="Nubra" aria-labelledby="panel-nubra-title">
+          <div class="panel-media">
+            <div class="panel-photo-drift">
+              <img
+                src="assets/img/nubra-valley.webp"
+                alt="Wide valley floor of Nubra with willow groves, pale riverbeds and steep Ladakh mountain ridges"
+                width="1800"
+                height="1200"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <div class="panel-warm-overlay" aria-hidden="true"></div>
+            <div class="panel-vignette" aria-hidden="true"></div>
+          </div>
+          <div class="panel-haze" aria-hidden="true"></div>
+          <p class="panel-outline" aria-hidden="true">nubra</p>
+          <p class="panel-field-note">Nubra Valley, about 3,100 m, afternoon light</p>
+
+          <div class="panel-content">
+            <div class="panel-chips">
+              <span class="chip">about 120 km from Leh</span>
+              <span class="chip">over Khardung La</span>
+            </div>
+            <h3 id="panel-nubra-title" class="panel-title">
+              <span class="line-mask"><span class="line-inner">nubra valley</span></span>
+            </h3>
+            <p class="panel-copy">
+              <span class="line-mask"><span class="line-inner">Green fields, quiet villages and dunes at Hunder. Diskit Monastery sits above it all with a giant Buddha statue.</span></span>
+            </p>
+            <div class="panel-action">
+              <a class="panel-link" href="https://en.wikipedia.org/wiki/Nubra_Valley" target="_blank" rel="noopener noreferrer">
+                About Nubra Valley<span class="sr-only"> (opens Wikipedia in a new tab)</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Panel 3: Leh and Thiksey -->
+        <article class="panel" data-panel="2" data-place="Thiksey" aria-labelledby="panel-thiksey-title">
+          <div class="panel-media">
+            <div class="panel-photo-drift">
+              <img
+                src="assets/img/thiksey-monastery.webp"
+                alt="Whitewashed walls of Thiksey Monastery stacked up a rocky hillside above green trees in the Indus valley"
+                width="1800"
+                height="1013"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <div class="panel-warm-overlay" aria-hidden="true"></div>
+            <div class="panel-vignette" aria-hidden="true"></div>
+          </div>
+          <div class="panel-haze" aria-hidden="true"></div>
+          <p class="panel-outline" aria-hidden="true">thiksey</p>
+          <p class="panel-field-note">Thiksey Monastery, about 3,600 m, morning</p>
+
+          <div class="panel-content">
+            <div class="panel-chips">
+              <span class="chip">Thiksey about 19 km from Leh</span>
+              <span class="chip">Leh about 3,500 m</span>
+            </div>
+            <h3 id="panel-thiksey-title" class="panel-title">
+              <span class="line-mask"><span class="line-inner">leh and thiksey</span></span>
+            </h3>
+            <p class="panel-copy">
+              <span class="line-mask"><span class="line-inner">Start in the old bazaar, climb to Shanti Stupa for sunset, then visit Thiksey Monastery, stacked up its hillside like a small white town.</span></span>
+            </p>
+            <div class="panel-action">
+              <a class="panel-link" href="https://en.wikipedia.org/wiki/Thiksey_Monastery" target="_blank" rel="noopener noreferrer">
+                About Leh and Thiksey<span class="sr-only"> (opens Wikipedia in a new tab)</span>
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="highlights-progress" aria-hidden="true">
+        <div class="highlights-progress-fill"></div>
+      </div>
+    </section>
+
+    <!-- Scene 5: Practical tip (wide landscape transition, circular sun wipe into paper) -->
+    <section id="tip" class="tip" aria-labelledby="tip-heading">
+      <div class="tip-backdrop" aria-hidden="true">
+        <img
+          src="assets/img/ladakh-wide.webp"
+          alt=""
+          width="1800"
+          height="1012"
+          loading="lazy"
+          decoding="async"
+        >
+        <div class="tip-backdrop-scrim"></div>
+      </div>
+      <div class="tip-paper">
+        <div class="tip-inner">
+          <h2 id="tip-heading" class="sr-only">Acclimatisation tip for first-time visitors</h2>
+          <p class="tip-statement" data-split-words>Leh sits at about 3,500 metres. Rest for your first two days before you head higher to Nubra or Pangong.</p>
+          <ul class="tip-list">
+            <li>Drink plenty of water.</li>
+            <li>Skip alcohol until you feel settled.</li>
+            <li>A headache or nausea that will not go away means go down and see a doctor.</li>
+            <li>Check permit rules for Nubra and Pangong before you travel.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Scene 6: Footer (minimal, NO credits on the website) -->
+  <footer id="footer" class="site-footer">
+    <div class="footer-sun-wrap" aria-hidden="true">
+      <div class="footer-sun" data-footer-sun></div>
+    </div>
+    <div class="footer-horizon" aria-hidden="true"></div>
+
+    <div class="footer-content">
+      <div class="footer-wordmark-mask">
+        <p class="footer-wordmark" aria-hidden="true">ladakh</p>
+      </div>
+      <a class="back-top-link" href="#hero" data-back-top>Back to the start</a>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="js/stars.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
